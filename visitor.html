@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer les Profils - Site de Rencontre</title>
+    <meta name="description" content="Découvrez les profils de notre communauté de rencontre.">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .swipe-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .swipe-card {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            cursor: grab;
+        }
+
+        .swipe-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .swipe-card .info {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        .swipe-card h3 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .swipe-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .swipe-actions {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .swipe-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dislike-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .like-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .swipe-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .no-profiles {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #2196F3;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-heart"></i> Explorer les Profils</h1>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    </header>
+
+    <div class="container">
+        <div class="swipe-container">
+            <div id="swipeCard" class="swipe-card">
+                <img id="profileImg" src="assets/assets/placeholder.PNG" alt="Profil">
+                <div class="info">
+                    <h3 id="profileName">Chargement...</h3>
+                    <p id="profileAge"></p>
+                    <p id="profileBio"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="swipe-actions">
+            <button id="dislikeBtn" class="swipe-btn dislike-btn"><i class="fas fa-times"></i></button>
+            <button id="likeBtn" class="swipe-btn like-btn"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <div id="noProfiles" class="no-profiles hidden">Aucun profil disponible pour le moment.</div>
+    </div>
+
+    <script>
+        const API = "http://localhost:3000";
+        let profiles = [];
+        let currentIndex = 0;
+        const swipeCard = document.getElementById('swipeCard');
+        const profileImg = document.getElementById('profileImg');
+        const profileName = document.getElementById('profileName');
+        const profileAge = document.getElementById('profileAge');
+        const profileBio = document.getElementById('profileBio');
+        const dislikeBtn = document.getElementById('dislikeBtn');
+        const likeBtn = document.getElementById('likeBtn');
+        const noProfiles = document.getElementById('noProfiles');
+
+        async function loadProfiles() {
+            try {
+                const res = await fetch(API + "/api/profiles");
+                const data = await res.json();
+                profiles = data.profiles || [];
+                if (profiles.length > 0) {
+                    showProfile(0);
+                } else {
+                    noProfiles.classList.remove('hidden');
+                    swipeCard.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("Erreur chargement profils:", error);
+                noProfiles.textContent = "Erreur de chargement des profils.";
+                noProfiles.classList.remove('hidden');
+                swipeCard.classList.add('hidden');
+            }
+        }
+
+        function showProfile(index) {
+            if (index >= profiles.length) {
+                noProfiles.textContent = "Plus de profils à explorer !";
+                noProfiles.classList.remove('hidden');
+                swipeCard.classList.add('hidden');
+                return;
+            }
+            const profile = profiles[index];
+            profileImg.src = profile.image || 'assets/assets/placeholder.PNG';
+            profileImg.onerror = () => profileImg.src = 'assets/assets/placeholder.PNG';
+            profileName.textContent = profile.username;
+            profileAge.textContent = profile.age ? `${profile.age} ans` : '';
+            profileBio.textContent = profile.bio || 'Aucune bio';
+            swipeCard.style.transform = 'translateX(0) rotate(0deg)';
+            swipeCard.style.opacity = '1';
+        }
+
+        function nextProfile() {
+            currentIndex++;
+            showProfile(currentIndex);
+        }
+
+        function swipeLeft() {
+            swipeCard.style.transform = 'translateX(-200px) rotate(-20deg)';
+            swipeCard.style.opacity = '0';
+            setTimeout(nextProfile, 300);
+        }
+
+        function swipeRight() {
+            swipeCard.style.transform = 'translateX(200px) rotate(20deg)';
+            swipeCard.style.opacity = '0';
+            setTimeout(nextProfile, 300);
+        }
+
+        dislikeBtn.addEventListener('click', swipeLeft);
+        likeBtn.addEventListener('click', swipeRight);
+
+        // Touch swipe support
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        swipeCard.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        });
+
+        swipeCard.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+            const diff = currentX - startX;
+            const rotate = diff / 10;
+            swipeCard.style.transform = `translateX(${diff}px) rotate(${rotate}deg)`;
+        });
+
+        swipeCard.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = currentX - startX;
+            if (Math.abs(diff) > 100) {
+                if (diff > 0) {
+                    swipeRight();
+                } else {
+                    swipeLeft();
+                }
+            } else {
+                swipeCard.style.transform = 'translateX(0) rotate(0deg)';
+            }
+        });
+
+        // Mouse drag support for desktop
+        swipeCard.addEventListener('mousedown', (e) => {
+            startX = e.clientX;
+            isDragging = true;
+            swipeCard.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            currentX = e.clientX;
+            const diff = currentX - startX;
+            const rotate = diff / 10;
+            swipeCard.style.transform = `translateX(${diff}px) rotate(${rotate}deg)`;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            swipeCard.style.cursor = 'grab';
+            const diff = currentX - startX;
+            if (Math.abs(diff) > 100) {
+                if (diff > 0) {
+                    swipeRight();
+                } else {
+                    swipeLeft();
+                }
+            } else {
+                swipeCard.style.transform = 'translateX(0) rotate(0deg)';
+            }
+        });
+
+        loadProfiles();
+    </script>
+</body>
+
+</html>

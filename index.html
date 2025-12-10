@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <marquee>
+    <title>Site de Rencontre - Trouvez l'Amour de Votre Vie</title>
+    </marquee>
+    <meta name="description" content="Rejoignez notre site de rencontre pour trouver l'amour. Inscrivez-vous gratuitement et commencez à matcher avec des personnes compatibles.">
+    <meta name="keywords" content="rencontre, amour, dating, site de rencontre, célibataire, match, romance">
+    <meta name="author" content="Site de Rencontre">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://votre-site-de-rencontre.com">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://votre-site-de-rencontre.com">
+    <meta property="og:title" content="Site de Rencontre - Trouvez l'Amour de Votre Vie">
+    <meta property="og:description" content="Rejoignez notre site de rencontre pour trouver l'amour. Inscrivez-vous gratuitement et commencez à matcher avec des personnes compatibles.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://votre-site-de-rencontre.com">
+    <meta property="twitter:title" content="Site de Rencontre - Trouvez l'Amour de Votre Vie">
+    <meta property="twitter:description" content="Rejoignez notre site de rencontre pour trouver l'amour. Inscrivez-vous gratuitement et commencez à matcher avec des personnes compatibles.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-heart"></i> Site de Rencontre</h1>
+        <nav>
+            <button id="logoutBtn" class="hidden"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </nav>
+    </header>
+
+    <div id="auth" class="container">
+        <div class="welcome">
+            <img src="assets/assets/placeholder.PNG" alt="Couple romantique" class="welcome-image">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Amour et tendresse" class="welcome-image">
+            <marquee>
+            <h2>Trouvez l'amour de votre vie !</h2>
+            </marquee>
+            <p>Rejoignez notre communauté et commencez à matcher.</p>
+            <a href="visitor.html" class="btn-secondary" style="margin-top: 10px; display: inline-block;"><i class="fas fa-eye"></i> Explorer les Profils</a>
+        </div>
+
+        <div class="forms">
+            <!-- Login Form -->
+            <form id="loginForm" class="form-card">
+                <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                <input type="text" name="username" placeholder="Pseudo" required>
+                <input type="password" name="password" placeholder="Mot de passe" required>
+                <button type="submit" class="btn-primary"><i class="fas fa-arrow-right"></i> Se connecter</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" enctype="multipart/form-data" class="form-card">
+                <h2><i class="fas fa-user-plus"></i> Inscription</h2>
+                <input type="text" name="username" placeholder="Pseudo" required>
+                <input type="password" name="password" placeholder="Mot de passe" required>
+                <input type="number" name="age" placeholder="Âge" required>
+                <textarea name="bio" placeholder="Bio"></textarea>
+                <input type="file" name="image" accept="image/*">
+                <button type="submit" class="btn-secondary"><i class="fas fa-rocket"></i> S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <div class="container">
+            <div class="tabs">
+                <button id="profilesTab" class="tab active"><i class="fas fa-users"></i> Profils</button>
+                <button id="matchesTab" class="tab"><i class="fas fa-heart"></i> Mes Matches</button>
+                <button id="chatTab" class="tab"><i class="fas fa-comments"></i> Chat</button>
+            </div>
+
+            <div id="profilesSection" class="section">
+                <h2>Découvrez de nouveaux profils</h2>
+                <div id="profiles" class="grid"></div>
+            </div>
+
+            <div id="matchesSection" class="section hidden">
+                <h2>Vos matches</h2>
+                <div id="matches" class="grid"></div>
+            </div>
+
+            <div id="chatSection" class="section hidden">
+                <h2>Chat avec vos matches</h2>
+                <div id="chatList"></div>
+                <div id="chatWindow" class="hidden">
+                    <div id="chatMessages"></div>
+                    <input type="text" id="messageInput" placeholder="Tapez votre message...">
+                    <button id="sendMessageBtn" class="btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="notifSound" src="assets/notif.mp3"></audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
